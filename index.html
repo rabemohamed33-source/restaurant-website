@@ -1,0 +1,784 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مطعم لو جورميه | Le Gourmet</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&family=Tajawal:wght@500;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* Color Palette & Variables */
+        :root {
+            --primary-color: #D35400;
+            --primary-hover: #E67E22;
+            --secondary-color: #2C3E50;
+            --text-color: #333333;
+            --text-light: #7F8C8D;
+            --bg-light: #FAFAFA;
+            --white: #FFFFFF;
+            --border-color: #E8ECEF;
+            --font-primary: 'Cairo', sans-serif;
+            --font-heading: 'Tajawal', sans-serif;
+        }
+
+        /* Reset & Base Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-primary);
+            color: var(--text-color);
+            background-color: var(--white);
+            line-height: 1.6;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: var(--font-heading);
+        }
+
+        a {
+            text-decoration: none;
+            color: inherit;
+        }
+
+        ul {
+            list-style: none;
+        }
+
+        .container {
+            max-width: 1140px;
+            margin: 0 auto;
+            padding: 0 20px;
+        }
+
+        .section-padding {
+            padding: 80px 0;
+        }
+
+        .bg-light {
+            background-color: var(--bg-light);
+        }
+
+        /* Typography Helpers */
+        .section-title {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .section-title h2 {
+            font-size: 2.2rem;
+            color: var(--secondary-color);
+            margin-bottom: 10px;
+        }
+
+        .section-title p {
+            color: var(--text-light);
+            font-size: 1rem;
+        }
+
+        /* Buttons */
+        .btn {
+            display: inline-block;
+            padding: 12px 28px;
+            border-radius: 6px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            border: none;
+            font-family: var(--font-primary);
+        }
+
+        .btn-primary {
+            background-color: var(--primary-color);
+            color: var(--white);
+        }
+
+        .btn-primary:hover {
+            background-color: var(--primary-hover);
+        }
+
+        .btn-secondary {
+            background-color: transparent;
+            color: var(--white);
+            border: 2px solid var(--white);
+        }
+
+        .btn-secondary:hover {
+            background-color: var(--white);
+            color: var(--secondary-color);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        /* Navbar */
+        .navbar {
+            position: fixed;
+            top: 0;
+            right: 0;
+            left: 0;
+            background-color: var(--white);
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            z-index: 1000;
+        }
+
+        .nav-container {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            height: 70px;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 800;
+            color: var(--secondary-color);
+            font-family: var(--font-heading);
+        }
+
+        .logo span {
+            color: var(--primary-color);
+        }
+
+        .nav-menu {
+            display: flex;
+            gap: 20px;
+        }
+
+        .nav-link {
+            font-weight: 600;
+            transition: color 0.3s;
+        }
+
+        .nav-link:hover {
+            color: var(--primary-color);
+        }
+
+        .hamburger {
+            display: none;
+            flex-direction: column;
+            cursor: pointer;
+            gap: 5px;
+        }
+
+        .hamburger span {
+            width: 25px;
+            height: 3px;
+            background-color: var(--secondary-color);
+            transition: 0.3s;
+        }
+
+        /* Hero Section */
+        .hero-section {
+            position: relative;
+            height: 90vh;
+            background: url('https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=1600&q=80') center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+            color: var(--white);
+            margin-top: 70px;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background: rgba(0, 0, 0, 0.65);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 800px;
+        }
+
+        .hero-content h1 {
+            font-size: 3rem;
+            margin-bottom: 20px;
+        }
+
+        .hero-content p {
+            font-size: 1.2rem;
+            margin-bottom: 30px;
+            opacity: 0.9;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 15px;
+            justify-content: center;
+        }
+
+        /* About Section */
+        .about-container {
+            display: flex;
+            align-items: center;
+            gap: 40px;
+        }
+
+        .about-text {
+            flex: 1;
+        }
+
+        .about-text h2 {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 20px;
+        }
+
+        .about-text p {
+            margin-bottom: 15px;
+            color: var(--text-light);
+        }
+
+        .about-image {
+            flex: 1;
+        }
+
+        .about-image img {
+            width: 100%;
+            border-radius: 8px;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+        }
+
+        /* Menu Section */
+        .menu-filters {
+            display: flex;
+            justify-content: center;
+            gap: 10px;
+            margin-bottom: 40px;
+            flex-wrap: wrap;
+        }
+
+        .filter-btn {
+            padding: 8px 20px;
+            border: 1px solid var(--border-color);
+            background-color: var(--white);
+            border-radius: 20px;
+            cursor: pointer;
+            font-family: var(--font-primary);
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .filter-btn.active, .filter-btn:hover {
+            background-color: var(--primary-color);
+            color: var(--white);
+            border-color: var(--primary-color);
+        }
+
+        .menu-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 30px;
+        }
+
+        .menu-card {
+            background: var(--white);
+            border-radius: 8px;
+            overflow: hidden;
+            box-shadow: 0 4px 10px rgba(0,0,0,0.03);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease;
+        }
+
+        .menu-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .menu-card img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+        }
+
+        .menu-card-body {
+            padding: 20px;
+        }
+
+        .menu-card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 10px;
+        }
+
+        .menu-card-header h3 {
+            font-size: 1.2rem;
+            color: var(--secondary-color);
+        }
+
+        .price {
+            font-weight: 700;
+            color: var(--primary-color);
+        }
+
+        .menu-card-body p {
+            font-size: 0.9rem;
+            color: var(--text-light);
+        }
+
+        /* Gallery Section */
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(240px, 1fr));
+            gap: 15px;
+        }
+
+        .gallery-item {
+            height: 200px;
+            overflow: hidden;
+            border-radius: 6px;
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.3s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.05);
+        }
+
+        /* Reservation Section */
+        .reservation-wrapper {
+            max-width: 650px;
+            margin: 0 auto;
+            background: var(--white);
+            padding: 40px;
+            border-radius: 8px;
+            border: 1px solid var(--border-color);
+            box-shadow: 0 4px 15px rgba(0,0,0,0.03);
+        }
+
+        .reservation-form .form-group {
+            margin-bottom: 20px;
+        }
+
+        .reservation-form label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+        }
+
+        .reservation-form input,
+        .reservation-form select {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            font-family: var(--font-primary);
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 15px;
+        }
+
+        .alert-message {
+            margin-top: 15px;
+            padding: 12px;
+            border-radius: 6px;
+            display: none;
+            text-align: center;
+            font-weight: 600;
+        }
+
+        .alert-message.success {
+            background-color: #D4EDDA;
+            color: #155724;
+            display: block;
+        }
+
+        /* Footer */
+        .footer {
+            background-color: var(--secondary-color);
+            color: var(--white);
+            padding-top: 60px;
+        }
+
+        .footer-content {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 30px;
+            padding-bottom: 40px;
+        }
+
+        .footer-col h3, .footer-col h4 {
+            margin-bottom: 20px;
+        }
+
+        .footer-col p {
+            color: #BDC3C7;
+            margin-bottom: 10px;
+            font-size: 0.95rem;
+        }
+
+        .social-links {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 15px;
+        }
+
+        .social-links a {
+            color: #BDC3C7;
+            transition: color 0.3s;
+        }
+
+        .social-links a:hover {
+            color: var(--primary-color);
+        }
+
+        .btn-link {
+            color: var(--primary-color);
+            font-weight: 600;
+        }
+
+        .footer-bottom {
+            background-color: #1A252F;
+            padding: 20px 0;
+            text-align: center;
+            font-size: 0.85rem;
+            color: #7F8C8D;
+        }
+
+        /* Responsive Styles */
+        @media (max-width: 768px) {
+            .nav-menu {
+                position: absolute;
+                top: 70px;
+                right: -100%;
+                width: 100%;
+                height: calc(100vh - 70px);
+                background-color: var(--white);
+                flex-direction: column;
+                align-items: center;
+                padding-top: 40px;
+                transition: 0.3s;
+            }
+
+            .nav-menu.active {
+                right: 0;
+            }
+
+            .hamburger {
+                display: flex;
+            }
+
+            .nav-btn {
+                display: none;
+            }
+
+            .about-container {
+                flex-direction: column;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+
+            .hero-content h1 {
+                font-size: 2.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Header / Navbar -->
+    <header class="navbar">
+        <div class="container nav-container">
+            <a href="#" class="logo">لو جورميه<span>.</span></a>
+            <nav class="nav-menu" id="navMenu">
+                <a href="#hero" class="nav-link">الرئيسية</a>
+                <a href="#about" class="nav-link">عن المطعم</a>
+                <a href="#menu" class="nav-link">قائمة الطعام</a>
+                <a href="#gallery" class="nav-link">المعرض</a>
+                <a href="#reservation" class="nav-link">الحجز</a>
+                <a href="#contact" class="nav-link">تواصل معنا</a>
+            </nav>
+            <a href="#reservation" class="btn btn-primary nav-btn">حجز طاولة</a>
+            <div class="hamburger" id="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Hero Section -->
+    <section id="hero" class="hero-section">
+        <div class="hero-overlay"></div>
+        <div class="container hero-content">
+            <h1>تجربة طهي استثنائية تأسر الحواس</h1>
+            <p>نقدم لك أشهى الأطباق العالمية والمحلية المحضرة بشغف وأجود المكونات الطازجة يومياً.</p>
+            <div class="hero-buttons">
+                <a href="#menu" class="btn btn-primary">استكشف المنيو</a>
+                <a href="#reservation" class="btn btn-secondary">احجز طاولتك الآن</a>
+            </div>
+        </div>
+    </section>
+
+    <!-- About Section -->
+    <section id="about" class="section-padding">
+        <div class="container about-container">
+            <div class="about-text">
+                <h2>أهلاً بكم في مطعم لو جورميه</h2>
+                <p>تأسس مطعمنا عام 2010 بهدف تقديم تجربة طعام فريدة تجمع بين الأصالة والابتكار. نحن نؤمن بأن الطعام ليس مجرد وجبة، بل هو الفن الذي يجمع العائلات والأصدقاء حول طاولة واحدة.</p>
+                <p>يتكون فريقنا من طهاة عالميين يحرصون على اختيار أفضل المكونات الطازجة يومياً لتقديم أطباق تفوق توقعاتكم دائماً.</p>
+            </div>
+            <div class="about-image">
+                <img src="https://images.unsplash.com/photo-1555396273-367ea4eb4db5?auto=format&fit=crop&w=800&q=80" alt="داخل المطعم">
+            </div>
+        </div>
+    </section>
+
+    <!-- Interactive Menu Section -->
+    <section id="menu" class="section-padding bg-light">
+        <div class="container">
+            <div class="section-title">
+                <h2>قائمة الطعام المميزة</h2>
+                <p>اختر من بين تشكيلتنا المتنوعة المصممة بعناية لتناسب جميع الأذواق</p>
+            </div>
+            <div class="menu-filters">
+                <button class="filter-btn active" data-filter="all">الكل</button>
+                <button class="filter-btn" data-filter="mains">الأطباق الرئيسية</button>
+                <button class="filter-btn" data-filter="starters">المقبلات</button>
+                <button class="filter-btn" data-filter="desserts">الحلويات</button>
+            </div>
+            <div class="menu-grid">
+                <!-- Dish 1 -->
+                <div class="menu-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1544025162-d76694265947?auto=format&fit=crop&w=600&q=80" alt="ستيك مشوي">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>ستيك الضلع المشوي</h3>
+                            <span class="price">120 ر.س</span>
+                        </div>
+                        <p>قطعة من لحم البقر الأنجوس المشوي مع صوص الفطر والبطاطس المهروسة.</p>
+                    </div>
+                </div>
+                <!-- Dish 2 -->
+                <div class="menu-card" data-category="starters">
+                    <img src="https://images.unsplash.com/photo-1540420773420-3366772f4999?auto=format&fit=crop&w=600&q=80" alt="سلطة قيصر">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>سلطة القيصر بالدجاج</h3>
+                            <span class="price">45 ر.س</span>
+                        </div>
+                        <p>خس طازج مع قطع الدجاج المشوي، خبز التوست المحمص، وجبنة البارميزان.</p>
+                    </div>
+                </div>
+                <!-- Dish 3 -->
+                <div class="menu-card" data-category="mains">
+                    <img src="https://images.unsplash.com/photo-1621996346565-e3d5d6281270?auto=format&fit=crop&w=600&q=80" alt="باستا إيطالية">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>باستا الفيتوتشيني</h3>
+                            <span class="price">65 ر.س</span>
+                        </div>
+                        <p>معكرونة الفيتوتشيني مع كريمة الطهي الغنية، الفطر، وقطع الدجاج.</p>
+                    </div>
+                </div>
+                <!-- Dish 4 -->
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1606313564200-e75d5e30476c?auto=format&fit=crop&w=600&q=80" alt="كيكة الشوكولاتة">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>فوندان الشوكولاتة</h3>
+                            <span class="price">38 ر.س</span>
+                        </div>
+                        <p>كيكة الشوكولاتة الساخنة المحشوة بالشوكولاتة الذائبة تقدم مع آيس كريم الفانيليا.</p>
+                    </div>
+                </div>
+                <!-- Dish 5 -->
+                <div class="menu-card" data-category="starters">
+                    <img src="https://images.unsplash.com/photo-1541529086526-db283c563270?auto=format&fit=crop&w=600&q=80" alt="شوربة الفطر">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>شوربة الفطر بالكريمة</h3>
+                            <span class="price">35 ر.س</span>
+                        </div>
+                        <p>شوربة غنية بالفطر الطازج والأعشاب العطرية تقدم مع الخبز المحمص.</p>
+                    </div>
+                </div>
+                <!-- Dish 6 -->
+                <div class="menu-card" data-category="desserts">
+                    <img src="https://images.unsplash.com/photo-1533134242443-d4fd215305ad?auto=format&fit=crop&w=600&q=80" alt="تشيز كيك">
+                    <div class="menu-card-body">
+                        <div class="menu-card-header">
+                            <h3>تشيز كيك التوت</h3>
+                            <span class="price">40 ر.س</span>
+                        </div>
+                        <p>تشيز كيك نيويورك الكلاسيكية المرفقة بصوص التوت العليق الطازج.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Gallery Section -->
+    <section id="gallery" class="section-padding">
+        <div class="container">
+            <div class="section-title">
+                <h2>معرض الصور</h2>
+                <p>لمحة عن أجواء مطعمنا وأطباقنا المجهزة بكل حب</p>
+            </div>
+            <div class="gallery-grid">
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=600&q=80" alt="أجواء المطعم"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1550966871-3ed3cdb5ed0c?auto=format&fit=crop&w=600&q=80" alt="طاولة الطعام"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1559339352-11d035aa65de?auto=format&fit=crop&w=600&q=80" alt="تحضير الطعام"></div>
+                <div class="gallery-item"><img src="https://images.unsplash.com/photo-1504674900247-0877df9cc836?auto=format&fit=crop&w=600&q=80" alt="طبق مميز"></div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Reservation Section -->
+    <section id="reservation" class="section-padding bg-light">
+        <div class="container">
+            <div class="reservation-wrapper">
+                <div class="section-title">
+                    <h2>حجز طاولة</h2>
+                    <p>احجز طاولتك المفضلة مسبقاً لتضمن تجربة مثالية</p>
+                </div>
+                <form id="bookingForm" class="reservation-form">
+                    <div class="form-group">
+                        <label for="name">الاسم الكامل</label>
+                        <input type="text" id="name" required placeholder="أدخل اسمك">
+                    </div>
+                    <div class="form-group">
+                        <label for="phone">رقم الهاتف</label>
+                        <input type="tel" id="phone" required placeholder="0500000000">
+                    </div>
+                    <div class="form-row">
+                        <div class="form-group">
+                            <label for="guests">عدد الأشخاص</label>
+                            <select id="guests" required>
+                                <option value="1">شخص واحد</option>
+                                <option value="2" selected>شخصين</option>
+                                <option value="4">4 أشخاص</option>
+                                <option value="6">6 أشخاص</option>
+                                <option value="8">مجموعة (8+)</option>
+                            </select>
+                        </div>
+                        <div class="form-group">
+                            <label for="date">التاريخ</label>
+                            <input type="date" id="date" required>
+                        </div>
+                        <div class="form-group">
+                            <label for="time">الوقت</label>
+                            <input type="time" id="time" required>
+                        </div>
+                    </div>
+                    <button type="submit" class="btn btn-primary btn-block">تأكيد الحجز</button>
+                    <div id="formAlert" class="alert-message"></div>
+                </form>
+            </div>
+        </div>
+    </section>
+
+    <!-- Contact & Footer Section -->
+    <footer id="contact" class="footer">
+        <div class="container footer-content">
+            <div class="footer-col">
+                <h3>لو جورميه<span>.</span></h3>
+                <p>نقدم أفضل تجربة طعام في المدينة. زورونا واستمتعوا بأرقى الأطباق والأجواء.</p>
+            </div>
+            <div class="footer-col">
+                <h4>أوقات العمل</h4>
+                <p>السبت - الخميس: 12:00 م - 12:00 ص</p>
+                <p>الجمعة: 1:30 م - 1:00 ص</p>
+            </div>
+            <div class="footer-col">
+                <h4>التواصل والموقع</h4>
+                <p>طريق الملك فهد، الرياض، المملكة العربية السعودية</p>
+                <p>هاتف: +966 11 123 4567</p>
+                <p>بريد: info@legourmet.com</p>
+            </div>
+            <div class="footer-col">
+                <h4>تابعنا</h4>
+                <div class="social-links">
+                    <a href="https://instagram.com" target="_blank" rel="noopener">إنستغرام</a>
+                    <a href="https://twitter.com" target="_blank" rel="noopener">تويتر / X</a>
+                    <a href="https://facebook.com" target="_blank" rel="noopener">فيسبوك</a>
+                </div>
+                <div class="map-link">
+                    <a href="https://maps.google.com" target="_blank" rel="noopener" class="btn-link">موقعنا على الخريطة &larr;</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <div class="container">
+                <p>جميع الحقوق محفوظة &copy; 2024 لمطعم لو جورميه.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        // Mobile Hamburger Menu
+        const hamburger = document.getElementById('hamburger');
+        const navMenu = document.getElementById('navMenu');
+        const navLinks = document.querySelectorAll('.nav-link');
+
+        if (hamburger && navMenu) {
+            hamburger.addEventListener('click', () => {
+                navMenu.classList.toggle('active');
+            });
+
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    navMenu.classList.remove('active');
+                });
+            });
+        }
+
+        // Interactive Menu Filter
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const menuCards = document.querySelectorAll('.menu-card');
+
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+
+                const filter = btn.getAttribute('data-filter');
+                menuCards.forEach(card => {
+                    if (filter === 'all' || card.getAttribute('data-category') === filter) {
+                        card.style.display = 'block';
+                    } else {
+                        card.style.display = 'none';
+                    }
+                });
+            });
+        });
+
+        // Reservation Form Handling
+        const bookingForm = document.getElementById('bookingForm');
+        const formAlert = document.getElementById('formAlert');
+
+        if (bookingForm && formAlert) {
+            bookingForm.addEventListener('submit', (e) => {
+                e.preventDefault();
+                const name = document.getElementById('name').value.trim();
+                const date = document.getElementById('date').value;
+                const time = document.getElementById('time').value;
+                const guests = document.getElementById('guests').value;
+
+                formAlert.textContent = `شكراً لك يا ${name}! تم استلام طلب حجز طاولة لـ (${guests}) أشخاص بتاريخ ${date} الساعة ${time}.`;
+                formAlert.className = 'alert-message success';
+                bookingForm.reset();
+            });
+        }
+    </script>
+</body>
+</html>
